@@ -1,0 +1,13 @@
+.rc-wrap {
+    background: #111827;
+    border-radius: 12px;
+    padding: 14px 16px 16px;
+    margin-bottom: 0;
+}
+
+.rc-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin: 0 0 12px;
+}

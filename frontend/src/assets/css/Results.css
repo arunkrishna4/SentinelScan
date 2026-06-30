@@ -1,0 +1,341 @@
+.srs-root {
+    min-height: 100vh;
+    background: #0D1117;
+    color: #E2E8F0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    padding: 28px 24px 48px;
+}
+
+.srs-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.srs-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00D4FF;
+    margin-bottom: 6px;
+}
+
+.srs-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F1F5F9;
+    margin: 0 0 4px;
+    letter-spacing: -0.5px;
+}
+
+.srs-subtitle {
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+}
+
+.srs-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.srs-btn-ghost {
+    background: transparent;
+    border: 1px solid #1E293B;
+    color: #94A3B8;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.srs-btn-ghost:hover {
+    border-color: #00D4FF;
+    color: #00D4FF;
+}
+
+.srs-btn-primary {
+    background: #00D4FF;
+    border: none;
+    color: #0D1117;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.1s;
+}
+
+.srs-btn-primary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.srs-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+}
+
+@media (max-width: 1000px) {
+    .srs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.srs-card {
+    background: #111827;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.srs-card:last-child {
+    margin-bottom: 0;
+}
+
+.srs-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #1A2332;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.srs-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin: 0;
+}
+
+.srs-card-body {
+    padding: 20px;
+}
+
+/* Score + summary */
+.srs-top-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .srs-top-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.srs-score-box {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.srs-score-num {
+    font-size: 52px;
+    font-weight: 800;
+    color: #FBBF24;
+    letter-spacing: -2px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.srs-score-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+}
+
+.srs-summary-box {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.srs-summary-text {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.srs-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.srs-stat-pill {
+    background: #111827;
+    border: 1px solid #1E293B;
+    border-radius: 99px;
+    /* wait, was 9px in css, let's use 9px */
+    border-radius: 9px;
+    padding: 10px;
+    text-align: center;
+}
+
+.srs-stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: block;
+}
+
+.srs-stat-lbl {
+    font-size: 10px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Port table */
+.srs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.srs-table thead tr {
+    border-bottom: 1px solid #1A2332;
+}
+
+.srs-table th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    padding: 10px 20px;
+    text-align: left;
+}
+
+.srs-table td {
+    padding: 12px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid #0F172A;
+}
+
+.srs-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.srs-table tbody tr {
+    transition: background 0.15s;
+}
+
+.srs-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.srs-mono {
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+    font-size: 12px;
+    color: #00D4FF;
+}
+
+.srs-service {
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+    font-size: 12px;
+    color: #A78BFA;
+}
+
+.srs-version {
+    font-size: 12px;
+    color: #475569;
+}
+
+.srs-open-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #34D399;
+    background: rgba(52, 211, 153, 0.1);
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+/* Recommendations */
+.srs-rec-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #0F172A;
+}
+
+.srs-rec-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.srs-rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.srs-rec-text {
+    font-size: 13px;
+    color: #94A3B8;
+    line-height: 1.5;
+}
+
+/* Metadata */
+.srs-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #0F172A;
+}
+
+.srs-meta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.srs-meta-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+}
+
+.srs-meta-value {
+    font-size: 13px;
+    color: #CBD5E1;
+    text-align: right;
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+}

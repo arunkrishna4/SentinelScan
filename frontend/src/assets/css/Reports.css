@@ -1,0 +1,217 @@
+.srp-root {
+    min-height: 100vh;
+    background: #0D1117;
+    color: #E2E8F0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    padding: 28px 24px 48px;
+}
+
+.srp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.srp-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00D4FF;
+    margin-bottom: 6px;
+}
+
+.srp-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F1F5F9;
+    margin: 0 0 4px;
+    letter-spacing: -0.5px;
+}
+
+.srp-subtitle {
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+}
+
+.srp-btn-primary {
+    background: #00D4FF;
+    border: none;
+    color: #0D1117;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.1s;
+}
+
+.srp-btn-primary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.srp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 860px) {
+    .srp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.srp-card {
+    background: #111827;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.srp-card:hover {
+    border-color: #334155;
+    transform: translateY(-2px);
+}
+
+.srp-card-body {
+    padding: 22px 22px 16px;
+    flex: 1;
+}
+
+.srp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.srp-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.srp-ready-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #34D399;
+    background: rgba(52, 211, 153, 0.1);
+    padding: 3px 9px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.srp-ready-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #34D399;
+}
+
+.srp-report-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #F1F5F9;
+    margin: 0 0 6px;
+}
+
+.srp-report-date {
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.srp-report-desc {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.srp-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #0F172A;
+}
+
+.srp-meta-item {
+    font-size: 11px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.srp-meta-item i {
+    font-size: 12px;
+}
+
+.srp-card-footer {
+    padding: 14px 22px;
+    border-top: 1px solid #1A2332;
+    display: flex;
+    gap: 10px;
+}
+
+.srp-btn-ghost {
+    background: transparent;
+    border: 1px solid #1E293B;
+    color: #94A3B8;
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.srp-btn-ghost:hover {
+    border-color: #00D4FF;
+    color: #00D4FF;
+}
+
+.srp-btn-dl {
+    background: #00D4FF;
+    border: none;
+    color: #0D1117;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s;
+}
+
+.srp-btn-dl:hover {
+    opacity: 0.85;
+}

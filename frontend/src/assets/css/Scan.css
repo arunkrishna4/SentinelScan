@@ -1,0 +1,237 @@
+.sc-root {
+  min-height: 100vh;
+  background: #0D1117;
+  color: #E2E8F0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  padding: 28px 24px 48px;
+}
+.sc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.sc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00D4FF;
+  margin-bottom: 6px;
+}
+.sc-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #F1F5F9;
+  margin: 0 0 4px;
+  letter-spacing: -0.5px;
+}
+.sc-subtitle {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0;
+}
+.sc-header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.sc-btn-ghost {
+  background: transparent;
+  border: 1px solid #1E293B;
+  color: #94A3B8;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sc-btn-ghost:hover {
+  border-color: #00D4FF;
+  color: #00D4FF;
+}
+.sc-btn-primary {
+  background: #00D4FF;
+  border: none;
+  color: #0D1117;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.sc-btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+.sc-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+}
+@media (max-width: 1050px) {
+  .sc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sc-card {
+  background: #111827;
+  border: 1px solid #1E293B;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.sc-card:last-child {
+  margin-bottom: 0;
+}
+.sc-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #1A2332;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sc-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin: 0;
+}
+.sc-card-body {
+  padding: 20px;
+}
+.sc-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.sc-progress-target {
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+  font-size: 13px;
+  color: #94A3B8;
+}
+.sc-running {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.1);
+  padding: 3px 9px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.sc-running-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34D399;
+  animation: sc-pulse 1.4s ease-in-out infinite;
+}
+@keyframes sc-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.sc-progress-bar-bg {
+  height: 6px;
+  background: #1E293B;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.sc-progress-bar-fill {
+  height: 100%;
+  width: 68%;
+  background: linear-gradient(90deg, #00D4FF, #A78BFA);
+  border-radius: 99px;
+}
+.sc-stage-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid #0F172A;
+}
+.sc-stage-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.sc-stage-label {
+  font-size: 13px;
+  color: #94A3B8;
+}
+.sc-stage-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.sc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sc-table thead tr {
+  border-bottom: 1px solid #1A2332;
+}
+.sc-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  padding: 10px 16px;
+  text-align: left;
+}
+.sc-table td {
+  padding: 11px 16px;
+  font-size: 12px;
+  border-bottom: 1px solid #0F172A;
+}
+.sc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.sc-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.sc-mono {
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+  color: #00D4FF;
+}
+.sc-service {
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+  color: #A78BFA;
+}
+.sc-version {
+  color: #475569;
+}
+.sc-open {
+  font-size: 10px;
+  font-weight: 700;
+  color: #34D399;
+  background: rgba(52, 211, 153, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.sc-closed {
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(71, 85, 105, 0.15);
+  padding: 2px 8px;
+  border-radius: 20px;
+}

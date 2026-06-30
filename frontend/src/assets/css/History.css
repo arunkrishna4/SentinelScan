@@ -1,0 +1,302 @@
+.sh-root {
+    min-height: 100vh;
+    background: #0D1117;
+    color: #E2E8F0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    padding: 28px 24px 48px;
+}
+
+.sh-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.sh-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00D4FF;
+    margin-bottom: 6px;
+}
+
+.sh-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F1F5F9;
+    margin: 0 0 4px;
+    letter-spacing: -0.5px;
+}
+
+.sh-subtitle {
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+}
+
+.sh-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sh-btn-ghost {
+    background: transparent;
+    border: 1px solid #1E293B;
+    color: #94A3B8;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.sh-btn-ghost:hover {
+    border-color: #00D4FF;
+    color: #00D4FF;
+}
+
+.sh-btn-primary {
+    background: #00D4FF;
+    border: none;
+    color: #0D1117;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.1s;
+}
+
+.sh-btn-primary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.sh-card {
+    background: #111827;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.sh-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 16px;
+    padding: 20px;
+    align-items: end;
+}
+
+@media (max-width: 900px) {
+    .sh-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 580px) {
+    .sh-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sh-input {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    color: #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.sh-input:focus {
+    border-color: #00D4FF !important;
+}
+
+.sh-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.sh-apply-btn {
+    background: #00D4FF;
+    border: none;
+    color: #0D1117;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    height: 38px;
+    transition: opacity 0.15s;
+}
+
+.sh-apply-btn:hover {
+    opacity: 0.85;
+}
+
+.sh-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #1A2332;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sh-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin: 0;
+}
+
+.sh-card-count {
+    font-size: 11px;
+    color: #475569;
+    background: #1E293B;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.sh-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sh-table thead tr {
+    border-bottom: 1px solid #1A2332;
+}
+
+.sh-table th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    padding: 10px 20px;
+    text-align: left;
+}
+
+.sh-table td {
+    padding: 13px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid #0F172A;
+}
+
+.sh-table tbody tr {
+    transition: background 0.15s;
+    cursor: pointer;
+}
+
+.sh-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.sh-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sh-scan-id {
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+    font-size: 12px;
+    color: #00D4FF;
+}
+
+.sh-target {
+    font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.sh-type {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.sh-date {
+    font-size: 12px;
+    color: #475569;
+}
+
+.sh-empty {
+    padding: 48px 20px;
+    text-align: center;
+    color: #334155;
+}
+
+.sh-empty i {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* Badge styles */
+.sh-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sh-badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Score bar styles */
+.sh-score-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+}
+
+.sh-score-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: #1E293B;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.sh-score-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.6s ease;
+}
+
+.sh-score-num {
+    font-size: 12px;
+    font-weight: 600;
+    width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.sh-score-na {
+    font-size: 12px;
+    color: #334155;
+}

@@ -1,0 +1,12 @@
+.hover-bg-dark:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.transition-all {
+    transition: all 0.2s ease;
+}
+
+.hide-caret::after {
+    display: none !important;
+}
