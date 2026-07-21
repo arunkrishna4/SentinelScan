@@ -1,11 +1,11 @@
-function startscan(target) {
+async function startScanService(target, profile) {
 
     return {
-        success: true,
-        message: "Scan request received",
-        target: target
+        status: "Pending",
+        target: target,
+        profile: profile,
     };
 
 }
 
-module.exports = { startscan };
+module.exports = { startScanService };

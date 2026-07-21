@@ -1,76 +1,353 @@
-.sf-input {
-    background: #0F172A;
-    border: 1px solid #1E293B;
-    color: #CBD5E1;
-    border-radius: 8px;
-    padding: 9px 13px;
-    font-size: 13px;
-    width: 100%;
-    outline: none;
-    transition: border-color 0.15s;
+/* ── Root ── */
+.sf-root {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.sf-input:focus {
-    border-color: #00D4FF !important;
-}
-
-.sf-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: #475569;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
-    display: block;
-}
-
-.sf-grid {
+/* ── Grid layouts ── */
+.sf-grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
 @media (max-width: 600px) {
-    .sf-grid {
+    .sf-grid-2 {
         grid-template-columns: 1fr;
     }
 }
 
-.sf-checks {
+/* ── Field wrapper ── */
+.sf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+}
+
+/* ── Label ── */
+.sf-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    display: block;
+    transition: color 0.15s;
+}
+
+.sf-label.sf-label-muted {
+    color: #2D3E52;
+}
+
+.sf-required {
+    color: #FF4C6A;
+    margin-left: 2px;
+}
+
+/* ── Input ── */
+.sf-input {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #1E293B;
+    color: #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.sf-input:focus {
+    border-color: #00D4FF;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+}
+
+.sf-input.sf-input-error {
+    border-color: #FF4C6A;
+    box-shadow: 0 0 0 3px rgba(255, 76, 106, 0.12);
+}
+
+.sf-input.sf-input-disabled,
+.sf-input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: rgba(15, 23, 42, 0.4);
+    color: #475569;
+    border-color: #1E293B;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+/* ── Helper / Error ── */
+.sf-helper {
+    font-size: 11px;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.sf-error-msg {
+    font-size: 11px;
+    color: #FF4C6A;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 2px;
+    animation: sf-fadein 0.15s ease;
+}
+
+@keyframes sf-fadein {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ══════════════════════════════════════
+   Custom Dropdown
+══════════════════════════════════════ */
+.sf-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.sf-dropdown-trigger {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    color: #CBD5E1;
+}
+
+.sf-dropdown-trigger:hover,
+.sf-dropdown-open {
+    border-color: #00D4FF;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.sf-dropdown-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sf-dropdown-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(0, 212, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00D4FF;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.sf-dropdown-selected {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    white-space: nowrap;
+}
+
+.sf-dropdown-desc {
+    font-size: 11px;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sf-dropdown-caret {
+    font-size: 11px;
+    color: #475569;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.sf-caret-up {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.sf-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 200;
+    list-style: none;
+    padding: 4px;
+    margin: 0;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    animation: sf-fadein 0.15s ease;
+}
+
+.sf-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.13s;
+    position: relative;
+}
+
+.sf-dropdown-item:hover {
+    background: rgba(0, 212, 255, 0.06);
+}
+
+.sf-dropdown-item-active {
+    background: rgba(0, 212, 255, 0.08);
+}
+
+.sf-di-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: rgba(0, 212, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00D4FF;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.sf-di-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sf-di-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.sf-di-desc {
+    font-size: 11px;
+    color: #475569;
+}
+
+.sf-di-dur {
+    font-size: 11px;
+    font-weight: 600;
+    color: #00D4FF;
+    white-space: nowrap;
+    margin-right: 20px;
+}
+
+.sf-di-check {
+    font-size: 14px;
+    color: #00D4FF;
+    position: absolute;
+    right: 10px;
+}
+
+/* ── Section ── */
+.sf-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ══════════════════════════════════════
+   Option Cards
+══════════════════════════════════════ */
+.sf-option-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-top: 4px;
 }
 
-@media (max-width: 700px) {
-    .sf-checks {
+@media (max-width: 720px) {
+    .sf-option-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.sf-check-box {
+@media (max-width: 420px) {
+    .sf-option-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sf-option-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #1E293B;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.18s, background 0.18s, transform 0.15s, box-shadow 0.18s;
+    position: relative;
+    outline: none;
+}
+
+.sf-option-card:hover {
+    border-color: #334155;
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateY(-1px);
+}
+
+.sf-option-active {
+    border-color: #00D4FF !important;
+    background: rgba(0, 212, 255, 0.09) !important;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15), 0 8px 24px rgba(0, 212, 255, 0.12);
+}
+
+.sf-option-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.sf-option-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(0, 212, 255, 0.1);
     display: flex;
     align-items: center;
-    gap: 8px;
-    background: #0F172A;
-    border: 1px solid #1E293B;
-    border-radius: 8px;
-    padding: 9px 12px;
-    cursor: pointer;
-    transition: border-color 0.15s;
+    justify-content: center;
+    font-size: 14px;
+    color: #00D4FF;
+    transition: background 0.18s;
 }
 
-.sf-check-box:hover {
-    border-color: #334155;
+.sf-option-active .sf-option-icon {
+    background: rgba(0, 212, 255, 0.2);
 }
 
-.sf-check-box.active {
-    border-color: #00D4FF;
-    background: rgba(0, 212, 255, 0.05);
-}
-
-.sf-check-icon {
+.sf-opt-check {
     width: 16px;
     height: 16px;
     border-radius: 4px;
@@ -78,41 +355,227 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s, border-color 0.15s;
     font-size: 10px;
+    color: transparent;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.sf-opt-check-on {
+    background: #00D4FF;
+    border-color: #00D4FF;
     color: #0D1117;
 }
 
-.sf-check-box.active .sf-check-icon {
-    background: #00D4FF;
-    border-color: #00D4FF;
+.sf-option-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin: 0 0 4px;
+    line-height: 1.3;
 }
 
-.sf-check-label {
+.sf-option-active .sf-option-label {
+    color: #E2E8F0;
+}
+
+.sf-option-desc {
+    font-size: 11px;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.sf-option-active .sf-option-desc {
+    color: #64748B;
+}
+
+/* ══════════════════════════════════════
+   Scan Summary
+══════════════════════════════════════ */
+.sf-summary {
+    background: rgba(0, 212, 255, 0.03);
+    border: 1px solid rgba(0, 212, 255, 0.14);
+    border-radius: 10px;
+    padding: 13px 16px;
+}
+
+.sf-summary-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: #00D4FF;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.sf-summary-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sf-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.sf-summary-key {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.sf-summary-val {
     font-size: 12px;
     color: #94A3B8;
+    text-align: right;
+    word-break: break-all;
 }
 
-.sf-check-box.active .sf-check-label {
+.sf-summary-duration {
+    color: #00D4FF;
+    font-weight: 600;
+}
+
+.sf-summary-empty {
+    color: #334155;
+    font-style: normal;
+}
+
+/* Status row colours */
+.sf-status-ready {
+    color: #64748B;
+}
+
+.sf-status-preparing {
+    color: #FBBF24;
+    font-weight: 600;
+}
+
+.sf-status-scanning {
+    color: #00D4FF;
+    font-weight: 600;
+}
+
+.sf-status-completed {
+    color: #34D399;
+    font-weight: 600;
+}
+
+.sf-status-failed {
+    color: #FF4C6A;
+    font-weight: 600;
+}
+
+/* ══════════════════════════════════════
+   Authorization
+══════════════════════════════════════ */
+.sf-auth {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid #1E293B;
+    background: rgba(15, 23, 42, 0.5);
+    transition: border-color 0.18s, background 0.18s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sf-auth:focus {
+    outline: 2px solid rgba(0, 212, 255, 0.4);
+}
+
+.sf-auth-on {
+    border-color: rgba(0, 212, 255, 0.35);
+    background: rgba(0, 212, 255, 0.04);
+}
+
+.sf-auth-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.sf-auth-check-on {
+    background: #00D4FF;
+    border-color: #00D4FF;
+    color: #0D1117;
+}
+
+.sf-auth-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sf-auth-main {
+    font-size: 13px;
+    font-weight: 600;
     color: #CBD5E1;
+    line-height: 1.4;
+}
+
+.sf-auth-sub {
+    font-size: 11px;
+    color: #475569;
+}
+
+/* ══════════════════════════════════════
+   Actions
+══════════════════════════════════════ */
+.sf-actions {
+    display: flex;
+    gap: 12px;
 }
 
 .sf-btn-primary {
-    background: #00D4FF;
+    background: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
     border: none;
     color: #0D1117;
     font-size: 13px;
-    font-weight: 600;
-    padding: 10px 20px;
+    font-weight: 700;
+    padding: 11px 22px;
     border-radius: 8px;
     cursor: pointer;
     flex: 1;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
-.sf-btn-primary:hover {
-    opacity: 0.88;
+.sf-btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.35);
+}
+
+.sf-btn-primary:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+    pointer-events: none;
 }
 
 .sf-btn-ghost {
@@ -120,14 +583,110 @@
     border: 1px solid #1E293B;
     color: #94A3B8;
     font-size: 13px;
-    padding: 10px 20px;
+    font-weight: 600;
+    padding: 11px 22px;
     border-radius: 8px;
     cursor: pointer;
     flex: 1;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, transform 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
-.sf-btn-ghost:hover {
+.sf-btn-ghost:hover:not(:disabled) {
     border-color: #00D4FF;
+    color: #00D4FF;
+    transform: translateY(-1px);
+}
+
+.sf-btn-ghost:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ── Spinner ── */
+.sf-spinner {
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(13, 17, 23, 0.3);
+    border-top-color: #0D1117;
+    border-radius: 50%;
+    animation: sf-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes sf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ══════════════════════════════════════
+   Ethical Badge
+══════════════════════════════════════ */
+.sf-ethical-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #34D399;
+    letter-spacing: 0.05em;
+    padding: 2px 0 4px;
+}
+
+.sf-ethical-badge i {
+    font-size: 12px;
+}
+
+/* ══════════════════════════════════════
+   Success State
+══════════════════════════════════════ */
+.sf-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    text-align: center;
+    gap: 6px;
+}
+
+.sf-success-icon {
+    font-size: 42px;
+    color: #34D399;
+    margin-bottom: 4px;
+    animation: sf-popin 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sf-popin {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.sf-success-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #E2E8F0;
+    margin: 0;
+}
+
+.sf-success-sub {
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+}
+
+.sf-success strong {
     color: #00D4FF;
 }

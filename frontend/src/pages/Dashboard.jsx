@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import StatCard from '../components/StatCard';
 import RiskChart from '../components/RiskChart';
 import ActivityTable from '../components/ActivityTable';
+import ScanForm from '../components/ScanForm';
 import '/src/assets/css/Dashboard.css';
 
 const stats = [
@@ -126,132 +127,155 @@ function PulseDot() {
   );
 }
 
-const Dashboard = () => (
-  <div className="ss-root">
-    {/* Header */}
-    <div className="ss-header">
-      <div>
-        <div className="ss-eyebrow">
-          <PulseDot /> Live · SentinelScan
+function Dashboard() {
+  const [showScanForm, setShowScanForm] = useState(false);
+
+  return (
+    <div className="ss-root">
+      {/* Header */}
+      <div className="ss-header">
+        <div>
+          <div className="ss-eyebrow">
+            <PulseDot /> Live · SentinelScan
+          </div>
+          <h1 className="ss-title">Security Overview</h1>
+          <p className="ss-subtitle">Monitor vulnerability posture and active network scans.</p>
         </div>
-        <h1 className="ss-title">Security Overview</h1>
-        <p className="ss-subtitle">Monitor vulnerability posture and active network scans.</p>
-      </div>
-      <div className="ss-header-actions">
-        <button className="ss-btn-ghost"><i className="bi bi-download me-1" />Export report</button>
-        <button className="ss-btn-primary"><i className="bi bi-plus-lg" />New scan</button>
-      </div>
-    </div>
-
-    {/* Stat cards */}
-    <div className="ss-stats-grid">
-      {stats.map((s, i) => (
-        <RingStatCard key={i} {...s} maxValue={s.title === 'Open ports' ? 100 : s.title === 'Reports generated' ? 50 : 30} />
-      ))}
-    </div>
-
-    {/* Main grid */}
-    <div className="ss-grid">
-      {/* Left column */}
-      <div>
-        {/* Recent scans table */}
-        <div className="ss-card">
-          <div className="ss-card-header">
-            <div>
-              <p className="ss-card-title">Recent scans</p>
-              <p className="ss-card-sub">Latest results across monitored hosts</p>
-            </div>
-            <button className="ss-view-all">View all</button>
-          </div>
-          <table className="ss-table">
-            <thead>
-              <tr>
-                <th>Scan ID</th>
-                <th>Target</th>
-                <th>Type</th>
-                <th>Status</th>
-                <th>Risk score</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentScans.map(scan => (
-                <tr key={scan.id}>
-                  <td><span className="ss-scan-id">{scan.id}</span></td>
-                  <td><span className="ss-target">{scan.target}</span></td>
-                  <td><span className="ss-type">{scan.type}</span></td>
-                  <td><StatusBadge status={scan.status} /></td>
-                  <td><ScoreBar score={scan.score} status={scan.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {/* threat summary pills */}
-          <div className="ss-threat-row">
-            {[['Critical', '#FF4C6A', 'rgba(255,76,106,0.1)', 7], ['High', '#FB923C', 'rgba(251,146,60,0.1)', 13], ['Medium', '#FBBF24', 'rgba(251,191,36,0.1)', 24], ['Low', '#34D399', 'rgba(52,211,153,0.1)', 18]].map(([label, color, bg, n]) => (
-              <span key={label} className="ss-threat-pill" style={{ color, background: bg }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', background: color, display: 'inline-block' }} />
-                {n} {label}
-              </span>
-            ))}
-          </div>
+        <div className="ss-header-actions">
+          <button className="ss-btn-ghost"><i className="bi bi-download me-1" />Export report</button>
+          <button className="ss-btn-primary" onClick={() => setShowScanForm(true)}><i className="bi bi-plus-lg" />New scan</button>
         </div>
+      </div>
 
-        {/* Activity */}
-        <div className="ss-card">
-          <div className="ss-card-header">
-            <div>
-              <p className="ss-card-title">Recent activity</p>
-              <p className="ss-card-sub">Audit trail of system events</p>
-            </div>
-          </div>
-          <div className="ss-activity-list">
-            {historyActivity.map((a, i) => (
-              <div className="ss-activity-item" key={i}>
-                <div className="ss-activity-dot-wrap">
-                  <div className="ss-activity-dot" />
-                  <div className="ss-activity-line" />
-                </div>
-                <div className="ss-activity-body">
-                  <div className="ss-activity-action">{a.action}</div>
-                  <div className="ss-activity-desc">{a.description}</div>
-                  <div className="ss-activity-meta">{a.target} · {a.time}</div>
-                </div>
+      {/* Stat cards */}
+      <div className="ss-stats-grid">
+        {stats.map((s, i) => (
+          <RingStatCard key={i} {...s} maxValue={s.title === 'Open ports' ? 100 : s.title === 'Reports generated' ? 50 : 30} />
+        ))}
+      </div>
+
+      {/* Main grid */}
+      <div className="ss-grid">
+        {/* Left column */}
+        <div>
+          {/* Recent scans table */}
+          <div className="ss-card">
+            <div className="ss-card-header">
+              <div>
+                <p className="ss-card-title">Recent scans</p>
+                <p className="ss-card-sub">Latest results across monitored hosts</p>
               </div>
-            ))}
+              <button className="ss-view-all">View all</button>
+            </div>
+            <table className="ss-table">
+              <thead>
+                <tr>
+                  <th>Scan ID</th>
+                  <th>Target</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Risk score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentScans.map(scan => (
+                  <tr key={scan.id}>
+                    <td><span className="ss-scan-id">{scan.id}</span></td>
+                    <td><span className="ss-target">{scan.target}</span></td>
+                    <td><span className="ss-type">{scan.type}</span></td>
+                    <td><StatusBadge status={scan.status} /></td>
+                    <td><ScoreBar score={scan.score} status={scan.status} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {/* threat summary pills */}
+            <div className="ss-threat-row">
+              {[['Critical', '#FF4C6A', 'rgba(255,76,106,0.1)', 7], ['High', '#FB923C', 'rgba(251,146,60,0.1)', 13], ['Medium', '#FBBF24', 'rgba(251,191,36,0.1)', 24], ['Low', '#34D399', 'rgba(52,211,153,0.1)', 18]].map(([label, color, bg, n]) => (
+                <span key={label} className="ss-threat-pill" style={{ color, background: bg }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: color, display: 'inline-block' }} />
+                  {n} {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Activity */}
+          <div className="ss-card">
+            <div className="ss-card-header">
+              <div>
+                <p className="ss-card-title">Recent activity</p>
+                <p className="ss-card-sub">Audit trail of system events</p>
+              </div>
+            </div>
+            <div className="ss-activity-list">
+              {historyActivity.map((a, i) => (
+                <div className="ss-activity-item" key={i}>
+                  <div className="ss-activity-dot-wrap">
+                    <div className="ss-activity-dot" />
+                    <div className="ss-activity-line" />
+                  </div>
+                  <div className="ss-activity-body">
+                    <div className="ss-activity-action">{a.action}</div>
+                    <div className="ss-activity-desc">{a.description}</div>
+                    <div className="ss-activity-meta">{a.target} · {a.time}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right column */}
+        <div className="ss-right">
+          {/* Charts — keep original components */}
+          <div className="ss-card" style={{ padding: '4px 0' }}>
+            <div className="ss-card-header"><p className="ss-card-title">Threat risk overview</p></div>
+            <div style={{ padding: '0 16px 16px' }}>
+              <RiskChart type="doughnut" labels={['Critical', 'High', 'Medium', 'Low']} data={[7, 13, 24, 18]} title="" />
+            </div>
+          </div>
+
+          <div className="ss-card" style={{ padding: '4px 0' }}>
+            <div className="ss-card-header"><p className="ss-card-title">Risk trend — last 7 days</p></div>
+            <div style={{ padding: '0 16px 16px' }}>
+              <RiskChart type="line" labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} data={[45, 52, 48, 60, 55, 58, 62]} title="" />
+            </div>
+          </div>
+
+          {/* Quick actions */}
+          <div className="ss-card">
+            <div className="ss-card-header"><p className="ss-card-title">Quick actions</p></div>
+            <div className="ss-actions-list">
+              <button className="ss-action-btn ss-action-primary" onClick={() => setShowScanForm(true)}><i className="bi bi-play-circle" />Start new scan</button>
+              <button className="ss-action-btn"><i className="bi bi-bell" />Configure alert rules</button>
+              <button className="ss-action-btn"><i className="bi bi-file-earmark-bar-graph" />Generate executive report</button>
+              <button className="ss-action-btn"><i className="bi bi-sliders" />Review scan policies</button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Right column */}
-      <div className="ss-right">
-        {/* Charts — keep original components */}
-        <div className="ss-card" style={{ padding: '4px 0' }}>
-          <div className="ss-card-header"><p className="ss-card-title">Threat risk overview</p></div>
-          <div style={{ padding: '0 16px 16px' }}>
-            <RiskChart type="doughnut" labels={['Critical', 'High', 'Medium', 'Low']} data={[7, 13, 24, 18]} title="" />
+      {showScanForm && (
+        <div
+          className="ss-modal-overlay"
+          onClick={(e) => e.target === e.currentTarget && setShowScanForm(false)}
+        >
+          <div className="ss-modal">
+            <div className="ss-modal-header">
+              <h2 className="ss-modal-title"><i className="bi bi-crosshair me-2" />New Scan</h2>
+              <button className="ss-modal-close" onClick={() => setShowScanForm(false)}>
+                <i className="bi bi-x-lg" />
+              </button>
+            </div>
+            <div className="ss-modal-body">
+              <ScanForm />
+            </div>
           </div>
         </div>
-
-        <div className="ss-card" style={{ padding: '4px 0' }}>
-          <div className="ss-card-header"><p className="ss-card-title">Risk trend — last 7 days</p></div>
-          <div style={{ padding: '0 16px 16px' }}>
-            <RiskChart type="line" labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} data={[45, 52, 48, 60, 55, 58, 62]} title="" />
-          </div>
-        </div>
-
-        {/* Quick actions */}
-        <div className="ss-card">
-          <div className="ss-card-header"><p className="ss-card-title">Quick actions</p></div>
-          <div className="ss-actions-list">
-            <button className="ss-action-btn ss-action-primary"><i className="bi bi-play-circle" />Start new scan</button>
-            <button className="ss-action-btn"><i className="bi bi-bell" />Configure alert rules</button>
-            <button className="ss-action-btn"><i className="bi bi-file-earmark-bar-graph" />Generate executive report</button>
-            <button className="ss-action-btn"><i className="bi bi-sliders" />Review scan policies</button>
-          </div>
-        </div>
-      </div>
+      )}
     </div>
-  </div>
-);
+  );
+}
 
 export default Dashboard;
