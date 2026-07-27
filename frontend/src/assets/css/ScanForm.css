@@ -30,7 +30,7 @@
 .sf-label {
     font-size: 11px;
     font-weight: 700;
-    color: #475569;
+    color: #6E5D54;
     text-transform: uppercase;
     letter-spacing: 0.09em;
     display: block;
@@ -38,19 +38,19 @@
 }
 
 .sf-label.sf-label-muted {
-    color: #2D3E52;
+    color: #8C7C74;
 }
 
 .sf-required {
-    color: #FF4C6A;
+    color: #C84B31;
     margin-left: 2px;
 }
 
 /* ── Input ── */
 .sf-input {
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid #1E293B;
-    color: #CBD5E1;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
+    color: #2C1E18;
     border-radius: 8px;
     padding: 10px 13px;
     font-size: 13px;
@@ -60,22 +60,22 @@
 }
 
 .sf-input:focus {
-    border-color: #00D4FF;
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+    border-color: #D27E65;
+    box-shadow: 0 0 0 3px rgba(210, 126, 101, 0.12);
 }
 
 .sf-input.sf-input-error {
-    border-color: #FF4C6A;
-    box-shadow: 0 0 0 3px rgba(255, 76, 106, 0.12);
+    border-color: #C84B31;
+    box-shadow: 0 0 0 3px rgba(200, 75, 49, 0.12);
 }
 
 .sf-input.sf-input-disabled,
 .sf-input:disabled {
-    opacity: 0.4;
+    opacity: 0.5;
     cursor: not-allowed;
-    background: rgba(15, 23, 42, 0.4);
-    color: #475569;
-    border-color: #1E293B;
+    background: #FAF6F0;
+    color: #8C7C74;
+    border-color: #EAE0D5;
     box-shadow: none;
     pointer-events: none;
 }
@@ -83,13 +83,13 @@
 /* ── Helper / Error ── */
 .sf-helper {
     font-size: 11px;
-    color: #475569;
+    color: #8C7C74;
     margin-top: 2px;
 }
 
 .sf-error-msg {
     font-size: 11px;
-    color: #FF4C6A;
+    color: #C84B31;
     display: flex;
     align-items: center;
     gap: 3px;
@@ -111,7 +111,7 @@
 
 /* ══════════════════════════════════════
    Custom Dropdown
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-dropdown {
     position: relative;
     width: 100%;
@@ -119,8 +119,8 @@
 
 .sf-dropdown-trigger {
     width: 100%;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 8px;
     padding: 9px 13px;
     display: flex;
@@ -130,13 +130,13 @@
     cursor: pointer;
     outline: none;
     transition: border-color 0.18s, box-shadow 0.18s;
-    color: #CBD5E1;
+    color: #2C1E18;
 }
 
 .sf-dropdown-trigger:hover,
 .sf-dropdown-open {
-    border-color: #00D4FF;
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    border-color: #D27E65;
+    box-shadow: 0 0 0 3px rgba(210, 126, 101, 0.1);
 }
 
 .sf-dropdown-left {
@@ -151,11 +151,11 @@
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    background: rgba(0, 212, 255, 0.1);
+    background: rgba(210, 126, 101, 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #00D4FF;
+    color: #D27E65;
     font-size: 12px;
     flex-shrink: 0;
 }
@@ -163,13 +163,13 @@
 .sf-dropdown-selected {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     white-space: nowrap;
 }
 
 .sf-dropdown-desc {
     font-size: 11px;
-    color: #475569;
+    color: #6E5D54;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -177,7 +177,7 @@
 
 .sf-dropdown-caret {
     font-size: 11px;
-    color: #475569;
+    color: #6E5D54;
     flex-shrink: 0;
     transition: transform 0.2s;
 }
@@ -192,15 +192,15 @@
     top: calc(100% + 6px);
     left: 0;
     right: 0;
-    background: #0F172A;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 10px;
     overflow: hidden;
     z-index: 200;
     list-style: none;
     padding: 4px;
     margin: 0;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 16px 48px rgba(74, 58, 47, 0.08);
     animation: sf-fadein 0.15s ease;
 }
 
@@ -216,22 +216,22 @@
 }
 
 .sf-dropdown-item:hover {
-    background: rgba(0, 212, 255, 0.06);
+    background: rgba(210, 126, 101, 0.06);
 }
 
 .sf-dropdown-item-active {
-    background: rgba(0, 212, 255, 0.08);
+    background: rgba(210, 126, 101, 0.09);
 }
 
 .sf-di-icon {
     width: 28px;
     height: 28px;
     border-radius: 7px;
-    background: rgba(0, 212, 255, 0.1);
+    background: rgba(210, 126, 101, 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #00D4FF;
+    color: #D27E65;
     font-size: 13px;
     flex-shrink: 0;
 }
@@ -247,25 +247,25 @@
 .sf-di-label {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
 }
 
 .sf-di-desc {
     font-size: 11px;
-    color: #475569;
+    color: #6E5D54;
 }
 
 .sf-di-dur {
     font-size: 11px;
     font-weight: 600;
-    color: #00D4FF;
+    color: #D27E65;
     white-space: nowrap;
     margin-right: 20px;
 }
 
 .sf-di-check {
     font-size: 14px;
-    color: #00D4FF;
+    color: #D27E65;
     position: absolute;
     right: 10px;
 }
@@ -279,7 +279,7 @@
 
 /* ══════════════════════════════════════
    Option Cards
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-option-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -299,8 +299,8 @@
 }
 
 .sf-option-card {
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 10px;
     padding: 10px;
     cursor: pointer;
@@ -312,15 +312,15 @@
 }
 
 .sf-option-card:hover {
-    border-color: #334155;
-    background: rgba(30, 41, 59, 0.8);
+    border-color: #C97A64;
+    background: #FAF6F0;
     transform: translateY(-1px);
 }
 
 .sf-option-active {
-    border-color: #00D4FF !important;
-    background: rgba(0, 212, 255, 0.09) !important;
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15), 0 8px 24px rgba(0, 212, 255, 0.12);
+    border-color: #D27E65 !important;
+    background: #F7EFE9 !important;
+    box-shadow: 0 0 0 3px rgba(210, 126, 101, 0.15), 0 8px 24px rgba(210, 126, 101, 0.08);
 }
 
 .sf-option-top {
@@ -334,24 +334,24 @@
     width: 30px;
     height: 30px;
     border-radius: 7px;
-    background: rgba(0, 212, 255, 0.1);
+    background: rgba(210, 126, 101, 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    color: #00D4FF;
+    color: #D27E65;
     transition: background 0.18s;
 }
 
 .sf-option-active .sf-option-icon {
-    background: rgba(0, 212, 255, 0.2);
+    background: rgba(210, 126, 101, 0.25);
 }
 
 .sf-opt-check {
     width: 16px;
     height: 16px;
     border-radius: 4px;
-    border: 1.5px solid #334155;
+    border: 1.5px solid #EAE0D5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -362,40 +362,40 @@
 }
 
 .sf-opt-check-on {
-    background: #00D4FF;
-    border-color: #00D4FF;
-    color: #0D1117;
+    background: #D27E65;
+    border-color: #D27E65;
+    color: #FFFFFF;
 }
 
 .sf-option-label {
     font-size: 12px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     margin: 0 0 4px;
     line-height: 1.3;
 }
 
 .sf-option-active .sf-option-label {
-    color: #E2E8F0;
+    color: #2C1E18;
 }
 
 .sf-option-desc {
     font-size: 11px;
-    color: #475569;
+    color: #6E5D54;
     margin: 0;
     line-height: 1.5;
 }
 
 .sf-option-active .sf-option-desc {
-    color: #64748B;
+    color: #6E5D54;
 }
 
 /* ══════════════════════════════════════
    Scan Summary
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-summary {
-    background: rgba(0, 212, 255, 0.03);
-    border: 1px solid rgba(0, 212, 255, 0.14);
+    background: #F7EFE9;
+    border: 1px solid rgba(210, 126, 101, 0.2);
     border-radius: 10px;
     padding: 13px 16px;
 }
@@ -403,7 +403,7 @@
 .sf-summary-header {
     font-size: 11px;
     font-weight: 700;
-    color: #00D4FF;
+    color: #D27E65;
     text-transform: uppercase;
     letter-spacing: 0.09em;
     margin-bottom: 10px;
@@ -427,7 +427,7 @@
 .sf-summary-key {
     font-size: 11px;
     font-weight: 600;
-    color: #475569;
+    color: #6E5D54;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -435,76 +435,76 @@
 
 .sf-summary-val {
     font-size: 12px;
-    color: #94A3B8;
+    color: #2C1E18;
     text-align: right;
     word-break: break-all;
 }
 
 .sf-summary-duration {
-    color: #00D4FF;
+    color: #D27E65;
     font-weight: 600;
 }
 
 .sf-summary-empty {
-    color: #334155;
+    color: #8C7C74;
     font-style: normal;
 }
 
 /* Status row colours */
 .sf-status-ready {
-    color: #64748B;
+    color: #6E5D54;
 }
 
 .sf-status-preparing {
-    color: #FBBF24;
+    color: #D49B35;
     font-weight: 600;
 }
 
 .sf-status-scanning {
-    color: #00D4FF;
+    color: #D27E65;
     font-weight: 600;
 }
 
 .sf-status-completed {
-    color: #34D399;
+    color: #557A46;
     font-weight: 600;
 }
 
 .sf-status-failed {
-    color: #FF4C6A;
+    color: #C84B31;
     font-weight: 600;
 }
 
 /* ══════════════════════════════════════
    Authorization
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-auth {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     padding: 13px 16px;
     border-radius: 10px;
-    border: 1px solid #1E293B;
-    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid #EAE0D5;
+    background: #FFFFFF;
     transition: border-color 0.18s, background 0.18s;
     cursor: pointer;
     user-select: none;
 }
 
 .sf-auth:focus {
-    outline: 2px solid rgba(0, 212, 255, 0.4);
+    outline: 2px solid rgba(210, 126, 101, 0.4);
 }
 
 .sf-auth-on {
-    border-color: rgba(0, 212, 255, 0.35);
-    background: rgba(0, 212, 255, 0.04);
+    border-color: rgba(210, 126, 101, 0.35);
+    background: #F7EFE9;
 }
 
 .sf-auth-check {
     width: 18px;
     height: 18px;
     border-radius: 5px;
-    border: 1.5px solid #334155;
+    border: 1.5px solid #EAE0D5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -516,9 +516,9 @@
 }
 
 .sf-auth-check-on {
-    background: #00D4FF;
-    border-color: #00D4FF;
-    color: #0D1117;
+    background: #D27E65;
+    border-color: #D27E65;
+    color: #FFFFFF;
 }
 
 .sf-auth-text {
@@ -530,27 +530,25 @@
 .sf-auth-main {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     line-height: 1.4;
 }
 
 .sf-auth-sub {
     font-size: 11px;
-    color: #475569;
+    color: #6E5D54;
 }
 
-/* ══════════════════════════════════════
-   Actions
-══════════════════════════════════════ */
+/* ── Actions ── */
 .sf-actions {
     display: flex;
     gap: 12px;
 }
 
 .sf-btn-primary {
-    background: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
+    background: linear-gradient(135deg, #D27E65 0%, #B5614D 100%);
     border: none;
-    color: #0D1117;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 700;
     padding: 11px 22px;
@@ -565,13 +563,13 @@
 }
 
 .sf-btn-primary:hover:not(:disabled) {
-    opacity: 0.9;
+    opacity: 0.95;
     transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.35);
+    box-shadow: 0 4px 20px rgba(210, 126, 101, 0.35);
 }
 
 .sf-btn-primary:disabled {
-    opacity: 0.3;
+    opacity: 0.35;
     cursor: not-allowed;
     transform: none !important;
     box-shadow: none !important;
@@ -580,15 +578,15 @@
 
 .sf-btn-ghost {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #94A3B8;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     font-size: 13px;
     font-weight: 600;
     padding: 11px 22px;
     border-radius: 8px;
     cursor: pointer;
     flex: 1;
-    transition: border-color 0.15s, color 0.15s, transform 0.12s;
+    transition: border-color 0.15s, color 0.15s, transform 0.12s, background-color 0.15s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -596,8 +594,9 @@
 }
 
 .sf-btn-ghost:hover:not(:disabled) {
-    border-color: #00D4FF;
-    color: #00D4FF;
+    border-color: #D27E65;
+    color: #D27E65;
+    background-color: #FAF6F0;
     transform: translateY(-1px);
 }
 
@@ -610,8 +609,8 @@
 .sf-spinner {
     width: 13px;
     height: 13px;
-    border: 2px solid rgba(13, 17, 23, 0.3);
-    border-top-color: #0D1117;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #FFFFFF;
     border-radius: 50%;
     animation: sf-spin 0.7s linear infinite;
     flex-shrink: 0;
@@ -625,7 +624,7 @@
 
 /* ══════════════════════════════════════
    Ethical Badge
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-ethical-badge {
     display: flex;
     align-items: center;
@@ -633,7 +632,7 @@
     gap: 5px;
     font-size: 11px;
     font-weight: 600;
-    color: #34D399;
+    color: #557A46;
     letter-spacing: 0.05em;
     padding: 2px 0 4px;
 }
@@ -644,7 +643,7 @@
 
 /* ══════════════════════════════════════
    Success State
-══════════════════════════════════════ */
+   ══════════════════════════════════════ */
 .sf-success {
     display: flex;
     flex-direction: column;
@@ -657,7 +656,7 @@
 
 .sf-success-icon {
     font-size: 42px;
-    color: #34D399;
+    color: #557A46;
     margin-bottom: 4px;
     animation: sf-popin 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -677,16 +676,16 @@
 .sf-success-title {
     font-size: 17px;
     font-weight: 700;
-    color: #E2E8F0;
+    color: #2C1E18;
     margin: 0;
 }
 
 .sf-success-sub {
     font-size: 13px;
-    color: #64748B;
+    color: #6E5D54;
     margin: 0;
 }
 
 .sf-success strong {
-    color: #00D4FF;
+    color: #D27E65;
 }

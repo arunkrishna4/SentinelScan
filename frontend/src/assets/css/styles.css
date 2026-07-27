@@ -1,34 +1,37 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   min-height: 100vh;
-  background: #0D1117;
-  color: #E2E8F0;
+  background: #FAF6F0;
+  color: #2C1E18;
   margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
 
 .app-shell {
   min-height: 100vh;
+  background: #FAF6F0;
 }
 
 .sidebar {
   width: 260px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid #EAE0D5;
 }
 
 .sidebar .nav-link {
-  color: rgba(255, 255, 255, 0.85);
+  color: #6E5D54;
 }
 
 .sidebar .nav-link.active,
 .sidebar .nav-link:hover {
-  color: #fff;
+  color: #D27E65;
 }
 
 .main-content {
   min-height: 100vh;
+  background: #FAF6F0;
 }
 
 .content {
@@ -36,12 +39,14 @@ body {
 }
 
 .footer {
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid #EAE0D5;
+  color: #6E5D54;
 }
 
 .auth-page {
-  background-image: radial-gradient(circle at top left, rgba(13, 110, 253, 0.12), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(13, 110, 253, 0.08), transparent 18%);
+  background-image: radial-gradient(circle at top left, rgba(210, 126, 101, 0.08), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(210, 126, 101, 0.05), transparent 18%);
+  background-color: #FAF6F0;
 }
 
 .auth-card {
@@ -72,6 +77,9 @@ body {
 .list-group-item {
   border-left: none;
   border-right: none;
+  background-color: #ffffff;
+  border-color: #EAE0D5;
+  color: #2C1E18;
 }
 
 @media (max-width: 991.98px) {
@@ -85,14 +93,27 @@ body {
 }
 
 .btn-outline-secondary {
-  border-color: rgba(108, 117, 125, 0.25);
+  border-color: #EAE0D5;
+  color: #6E5D54;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #FAF6F0;
+  border-color: #D27E65;
+  color: #D27E65;
 }
 
 .card {
   border-radius: 1rem;
+  background-color: #ffffff !important;
+  border: 1px solid #EAE0D5 !important;
+  box-shadow: 0 4px 20px rgba(74, 58, 47, 0.03) !important;
 }
 
 .card-header {
   padding-top: 1rem;
   padding-bottom: 1rem;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #EAE0D5 !important;
+  color: #2C1E18 !important;
 }

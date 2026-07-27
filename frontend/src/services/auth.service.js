@@ -12,6 +12,7 @@ async function register(name, email, password) {
     try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
+
         await updateProfile(user, {
             displayName: name
         })
@@ -30,6 +31,11 @@ async function login(email, password) {
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
+        const token = await user.getIdToken(true);
+
+        //to be removed
+        console.log("Firebase ID Token:");
+        console.log(token);
         return {
             uid: user.uid,
             email: user.email,

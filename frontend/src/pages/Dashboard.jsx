@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import StatCard from '../components/StatCard';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import RiskChart from '../components/RiskChart';
-import ActivityTable from '../components/ActivityTable';
-import ScanForm from '../components/ScanForm';
 import '/src/assets/css/Dashboard.css';
 
 const stats = [
-  { title: 'Active scans', value: 14, icon: 'bi-hdd-network', trend: '+3 this week', color: '#00D4FF' },
-  { title: 'Critical risks', value: 7, icon: 'bi-shield-exclamation', trend: '↑ 12%', color: '#FF4C6A' },
+  { title: 'Total Scans', value: 14, icon: 'bi-hdd-network', trend: '+3 this week', color: '#00D4FF' },
+  { title: 'Critical Hosts', value: 7, icon: 'bi-shield-exclamation', trend: '↑ 12%', color: '#FF4C6A' },
   { title: 'Open ports', value: 62, icon: 'bi-plug', trend: 'Stable', color: '#A78BFA' },
-  { title: 'Reports generated', value: 28, icon: 'bi-file-earmark-text', trend: '5 today', color: '#34D399' },
+  { title: 'Average Risk Score', value: 28, icon: 'bi-file-earmark-text', trend: '5 today', color: '#34D399' },
 ];
 
 const recentScans = [
@@ -128,7 +126,7 @@ function PulseDot() {
 }
 
 function Dashboard() {
-  const [showScanForm, setShowScanForm] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="ss-root">
@@ -143,7 +141,7 @@ function Dashboard() {
         </div>
         <div className="ss-header-actions">
           <button className="ss-btn-ghost"><i className="bi bi-download me-1" />Export report</button>
-          <button className="ss-btn-primary" onClick={() => setShowScanForm(true)}><i className="bi bi-plus-lg" />New scan</button>
+          <button className="ss-btn-primary" onClick={() => navigate('/scan')}><i className="bi bi-plus-lg" />New scan</button>
         </div>
       </div>
 
@@ -247,7 +245,7 @@ function Dashboard() {
           <div className="ss-card">
             <div className="ss-card-header"><p className="ss-card-title">Quick actions</p></div>
             <div className="ss-actions-list">
-              <button className="ss-action-btn ss-action-primary" onClick={() => setShowScanForm(true)}><i className="bi bi-play-circle" />Start new scan</button>
+              <button className="ss-action-btn ss-action-primary" onClick={() => navigate('/scan')}><i className="bi bi-play-circle" />Start new scan</button>
               <button className="ss-action-btn"><i className="bi bi-bell" />Configure alert rules</button>
               <button className="ss-action-btn"><i className="bi bi-file-earmark-bar-graph" />Generate executive report</button>
               <button className="ss-action-btn"><i className="bi bi-sliders" />Review scan policies</button>
@@ -255,25 +253,6 @@ function Dashboard() {
           </div>
         </div>
       </div>
-
-      {showScanForm && (
-        <div
-          className="ss-modal-overlay"
-          onClick={(e) => e.target === e.currentTarget && setShowScanForm(false)}
-        >
-          <div className="ss-modal">
-            <div className="ss-modal-header">
-              <h2 className="ss-modal-title"><i className="bi bi-crosshair me-2" />New Scan</h2>
-              <button className="ss-modal-close" onClick={() => setShowScanForm(false)}>
-                <i className="bi bi-x-lg" />
-              </button>
-            </div>
-            <div className="ss-modal-body">
-              <ScanForm />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

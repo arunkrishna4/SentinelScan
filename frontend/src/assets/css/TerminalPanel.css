@@ -1,5 +1,6 @@
 .tp-container {
-    background: #060D16;
+    background: #F3EFE9;
+    border: 1px solid #EAE0D5;
     border-radius: 10px;
     padding: 16px;
     height: 340px;
@@ -7,6 +8,7 @@
     font-family: 'JetBrains Mono', 'Fira Mono', monospace;
     font-size: 12px;
     line-height: 1.7;
+    color: #2C1E18;
 }
 
 .tp-line {
@@ -16,15 +18,15 @@
 }
 
 .tp-time {
-    color: #334155;
+    color: #8C7C74;
     flex-shrink: 0;
 }
 
 .tp-cursor {
-    color: #00D4FF;
+    color: #D27E65;
 }
 
 .tp-done {
     margin-top: 8px;
-    color: #334155;
+    color: #8C7C74;
 }

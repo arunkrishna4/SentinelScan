@@ -1,12 +1,116 @@
-.hover-bg-dark:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.8) !important;
+.ss-navbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #EAE0D5;
 }
 
-.transition-all {
-    transition: all 0.2s ease;
+.ss-navbar .navbar-brand {
+    color: #2C1E18 !important;
+    font-weight: 700;
+    font-size: 1.155rem;
+}
+
+.ss-navlink-active {
+    background-color: #F7EFE9 !important;
+    color: #D27E65 !important;
+    font-weight: 600;
+}
+
+.ss-navlink-inactive {
+    color: #6E5D54 !important;
+}
+
+.ss-navlink-inactive:hover {
+    background-color: #FAF6F0 !important;
+    color: #2C1E18 !important;
+}
+
+.ss-nav-btn {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    border-radius: 50%;
+    color: #6E5D54;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ss-nav-btn:hover {
+    background: #FAF6F0;
+    color: #2C1E18;
+}
+
+.ss-nav-profile {
+    background: transparent;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.ss-nav-profile:hover {
+    background: #FAF6F0;
+}
+
+.ss-profile-name {
+    color: #6E5D54;
+    font-weight: 500;
+}
+
+/* User Person Badge Icon */
+.ss-avatar-icon {
+    background-color: rgba(210, 126, 101, 0.15) !important;
+    color: #D27E65 !important;
+}
+
+/* Dropdown menu styling */
+.ss-dropdown-menu {
+    background: #FFFFFF !important;
+    border: 1px solid #EAE0D5 !important;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(74, 58, 47, 0.08) !important;
+}
+
+.ss-dropdown-menu .border-secondary {
+    border-color: #EAE0D5 !important;
+}
+
+.ss-profile-email {
+    color: #2C1E18 !important;
+}
+
+.ss-dropdown-item {
+    color: #6E5D54 !important;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ss-dropdown-item:hover {
+    background: #FAF6F0 !important;
+    color: #2C1E18 !important;
+}
+
+.ss-dropdown-item-danger {
+    color: #dc3545 !important;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background 0.15s;
+}
+
+.ss-dropdown-item-danger:hover {
+    background: rgba(220, 53, 69, 0.08) !important;
 }
 
 .hide-caret::after {
     display: none !important;
+}
+
+.transition-all {
+    transition: all 0.2s ease;
 }

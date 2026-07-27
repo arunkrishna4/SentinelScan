@@ -1,7 +1,7 @@
 .sh-root {
     min-height: 100vh;
-    background: #0D1117;
-    color: #E2E8F0;
+    background: #FAF6F0;
+    color: #2C1E18;
     font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     padding: 28px 24px 48px;
 }
@@ -20,21 +20,21 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #00D4FF;
+    color: #D27E65;
     margin-bottom: 6px;
 }
 
 .sh-title {
     font-size: 26px;
     font-weight: 700;
-    color: #F1F5F9;
+    color: #2C1E18;
     margin: 0 0 4px;
     letter-spacing: -0.5px;
 }
 
 .sh-subtitle {
     font-size: 13px;
-    color: #64748B;
+    color: #6E5D54;
     margin: 0;
 }
 
@@ -47,24 +47,25 @@
 
 .sh-btn-ghost {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #94A3B8;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     font-size: 13px;
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
 
 .sh-btn-ghost:hover {
-    border-color: #00D4FF;
-    color: #00D4FF;
+    border-color: #D27E65;
+    color: #D27E65;
+    background-color: #FAF6F0;
 }
 
 .sh-btn-primary {
-    background: #00D4FF;
+    background: #D27E65;
     border: none;
-    color: #0D1117;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 18px;
@@ -77,16 +78,18 @@
 }
 
 .sh-btn-primary:hover {
-    opacity: 0.88;
+    opacity: 0.9;
     transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(210, 126, 101, 0.25);
 }
 
 .sh-card {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 14px;
     overflow: hidden;
     margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(74, 58, 47, 0.02);
 }
 
 .sh-filter-grid {
@@ -110,25 +113,26 @@
 }
 
 .sh-input {
-    background: #0F172A;
-    border: 1px solid #1E293B;
-    color: #CBD5E1;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
+    color: #2C1E18;
     border-radius: 8px;
     padding: 8px 12px;
     font-size: 13px;
     width: 100%;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .sh-input:focus {
-    border-color: #00D4FF !important;
+    border-color: #D27E65 !important;
+    box-shadow: 0 0 0 3px rgba(210, 126, 101, 0.1);
 }
 
 .sh-label {
     font-size: 11px;
     font-weight: 600;
-    color: #475569;
+    color: #6E5D54;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 6px;
@@ -136,9 +140,9 @@
 }
 
 .sh-apply-btn {
-    background: #00D4FF;
+    background: #D27E65;
     border: none;
-    color: #0D1117;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 20px;
@@ -150,12 +154,12 @@
 }
 
 .sh-apply-btn:hover {
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
 .sh-card-header {
     padding: 16px 20px;
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -164,16 +168,17 @@
 .sh-card-title {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     margin: 0;
 }
 
 .sh-card-count {
     font-size: 11px;
-    color: #475569;
-    background: #1E293B;
+    color: #6E5D54;
+    background: #FAF6F0;
     padding: 3px 10px;
     border-radius: 20px;
+    border: 1px solid #EAE0D5;
 }
 
 .sh-table {
@@ -182,7 +187,7 @@
 }
 
 .sh-table thead tr {
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
 }
 
 .sh-table th {
@@ -190,7 +195,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #475569;
+    color: #6E5D54;
     padding: 10px 20px;
     text-align: left;
 }
@@ -198,7 +203,7 @@
 .sh-table td {
     padding: 13px 20px;
     font-size: 13px;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #FAF6F0;
 }
 
 .sh-table tbody tr {
@@ -207,7 +212,7 @@
 }
 
 .sh-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: #FAF6F0;
 }
 
 .sh-table tbody tr:last-child td {
@@ -217,29 +222,30 @@
 .sh-scan-id {
     font-family: 'JetBrains Mono', 'Fira Mono', monospace;
     font-size: 12px;
-    color: #00D4FF;
+    color: #D27E65;
+    font-weight: 600;
 }
 
 .sh-target {
     font-family: 'JetBrains Mono', 'Fira Mono', monospace;
     font-size: 12px;
-    color: #94A3B8;
+    color: #2C1E18;
 }
 
 .sh-type {
     font-size: 12px;
-    color: #64748B;
+    color: #6E5D54;
 }
 
 .sh-date {
     font-size: 12px;
-    color: #475569;
+    color: #8C7C74;
 }
 
 .sh-empty {
     padding: 48px 20px;
     text-align: center;
-    color: #334155;
+    color: #8C7C74;
 }
 
 .sh-empty i {
@@ -277,9 +283,10 @@
 .sh-score-bar-bg {
     flex: 1;
     height: 4px;
-    background: #1E293B;
+    background: #FAF6F0;
     border-radius: 99px;
     overflow: hidden;
+    border: 1px solid #EAE0D5;
 }
 
 .sh-score-bar-fill {
@@ -298,5 +305,5 @@
 
 .sh-score-na {
     font-size: 12px;
-    color: #334155;
+    color: #8C7C74;
 }

@@ -1,4 +1,5 @@
-const { startScanService } = require("../services/scan.service");
+const { startScanService, getUserScansService } = require("../services/scan.service");
+const { getDashboardData } = require("../services/dashboard.service");
 
 const startScan = async (req, res) => {
 
@@ -8,7 +9,8 @@ const startScan = async (req, res) => {
 
         const { target, profile, authorized } = req.body;
 
-        console.log(target, profile, authorized);
+        const userId = req.user.uid;
+
 
         if (!target) {
             return res.status(400).json({
@@ -32,7 +34,7 @@ const startScan = async (req, res) => {
         }
 
         // ✅ Call the service HERE
-        const result = await startScanService(target, profile);
+        const result = await startScanService(userId, target, profile);
 
         // ✅ Send success response
         return res.status(200).json({
@@ -51,4 +53,45 @@ const startScan = async (req, res) => {
 
 };
 
-module.exports = { startScan };
+const getUserScans = async (req, res) => {
+    try {
+        const userId = req.user.uid;
+        const scans = await getUserScansService(userId);
+        return res.status(200).json({
+            success: true,
+            data: scans
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+const getDashboard = async (req, res) => {
+    try {
+
+        // Get userId
+        const userId = req.user.uid;
+
+        // Call dashboard service
+        const dashboardData = await getDashboardData(userId);
+
+        // Return success response
+        return res.status(200).json({
+            success: true,
+            data: dashboardData
+        });
+
+    } catch (error) {
+        // Return 500 response
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+
+    }
+};
+
+module.exports = { startScan, getUserScans, getDashboard };

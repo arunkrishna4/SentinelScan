@@ -1,7 +1,7 @@
 .sp-root {
     min-height: 100vh;
-    background: #0D1117;
-    color: #E2E8F0;
+    background: #FAF6F0;
+    color: #2C1E18;
     font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     padding: 28px 24px 48px;
 }
@@ -20,28 +20,28 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #00D4FF;
+    color: #D27E65;
     margin-bottom: 6px;
 }
 
 .sp-title {
     font-size: 26px;
     font-weight: 700;
-    color: #F1F5F9;
+    color: #2C1E18;
     margin: 0 0 4px;
     letter-spacing: -0.5px;
 }
 
 .sp-subtitle {
     font-size: 13px;
-    color: #64748B;
+    color: #6E5D54;
     margin: 0;
 }
 
 .sp-btn-primary {
-    background: #00D4FF;
+    background: #D27E65;
     border: none;
-    color: #0D1117;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 18px;
@@ -54,25 +54,27 @@
 }
 
 .sp-btn-primary:hover {
-    opacity: 0.88;
+    opacity: 0.9;
     transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(210, 126, 101, 0.25);
 }
 
 .sp-btn-ghost {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #94A3B8;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     font-size: 12px;
     padding: 6px 14px;
     border-radius: 7px;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
     white-space: nowrap;
 }
 
 .sp-btn-ghost:hover {
-    border-color: #00D4FF;
-    color: #00D4FF;
+    border-color: #D27E65;
+    color: #D27E65;
+    background-color: #FAF6F0;
 }
 
 .sp-grid {
@@ -88,21 +90,22 @@
 }
 
 .sp-card {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 4px 18px rgba(74, 58, 47, 0.02);
 }
 
 .sp-card-header {
     padding: 16px 20px;
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
 }
 
 .sp-card-title {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     margin: 0;
 }
 
@@ -117,34 +120,34 @@
     gap: 16px;
     margin-bottom: 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
 }
 
 .sp-avatar {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #00D4FF22, #A78BFA33);
-    border: 2px solid #1E293B;
+    background: linear-gradient(135deg, rgba(210, 126, 101, 0.15), rgba(192, 159, 128, 0.25));
+    border: 2px solid #EAE0D5;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
     font-weight: 700;
-    color: #00D4FF;
+    color: #D27E65;
     flex-shrink: 0;
 }
 
 .sp-avatar-name {
     font-size: 15px;
     font-weight: 600;
-    color: #F1F5F9;
+    color: #2C1E18;
     margin-bottom: 2px;
 }
 
 .sp-avatar-role {
     font-size: 12px;
-    color: #475569;
+    color: #8C7C74;
 }
 
 /* Detail rows */
@@ -153,7 +156,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 11px 0;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #FAF6F0;
 }
 
 .sp-detail-row:last-child {
@@ -166,12 +169,12 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #475569;
+    color: #6E5D54;
 }
 
 .sp-detail-value {
     font-size: 13px;
-    color: #CBD5E1;
+    color: #2C1E18;
     text-align: right;
 }
 
@@ -181,7 +184,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 14px 0;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #FAF6F0;
 }
 
 .sp-sec-row:last-child {
@@ -194,13 +197,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #475569;
+    color: #6E5D54;
     margin-bottom: 4px;
 }
 
 .sp-sec-value {
     font-size: 13px;
-    color: #CBD5E1;
+    color: #2C1E18;
 }
 
 .sp-badge-green {
@@ -211,17 +214,17 @@
     font-weight: 600;
     padding: 3px 9px;
     border-radius: 20px;
-    color: #34D399;
-    background: rgba(52, 211, 153, 0.1);
+    color: #557A46;
+    background: rgba(85, 122, 70, 0.1);
 }
 
 .sp-badge-dot {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #34D399;
+    background: #557A46;
 }
 
 .sp-warn {
-    color: #FBBF24;
+    color: #D49B35;
 }

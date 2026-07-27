@@ -1,24 +1,25 @@
 const { exec } = require("child_process");
 
-function runNmap(target, profile) {
+const profiles = {
+    quick: "-F",
+    service: "-sV",
+    os: "-O",
+    full: "-A"
+};
+
+function runNmapScan(target, profile) {
 
     return new Promise((resolve, reject) => {
 
-        let command = "";
+        const flags = profiles[profile];
 
-        switch (profile) {
-
-            case "quick":
-                command = `nmap -F ${target}`;
-                break;
-
-            case "full":
-                command = `nmap -A ${target}`;
-                break;
-
-            default:
-                command = `nmap ${target}`;
+        if (!flags) {
+            return reject(new Error("Invalid scan profile."));
         }
+
+        const command = `"C:\\Program Files (x86)\\Nmap\\nmap.exe" ${flags} ${target}`;
+
+        console.log("Executing:", command);
 
         exec(command, (error, stdout, stderr) => {
 
@@ -27,7 +28,7 @@ function runNmap(target, profile) {
             }
 
             if (stderr) {
-                return reject(new Error(stderr));
+                console.log(stderr);
             }
 
             resolve(stdout);
@@ -38,4 +39,4 @@ function runNmap(target, profile) {
 
 }
 
-module.exports = { runNmap };
+module.exports = { runNmapScan };

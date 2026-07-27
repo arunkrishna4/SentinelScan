@@ -1,7 +1,7 @@
 .ss-root {
     min-height: 100vh;
-    background: #0D1117;
-    color: #E2E8F0;
+    background: #FAF6F0;
+    color: #2C1E18;
     font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     padding: 28px 24px 48px;
 }
@@ -21,7 +21,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #00D4FF;
+    color: #D27E65;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
@@ -31,14 +31,14 @@
 .ss-title {
     font-size: 26px;
     font-weight: 700;
-    color: #F1F5F9;
+    color: #2C1E18;
     margin: 0 0 4px;
     letter-spacing: -0.5px;
 }
 
 .ss-subtitle {
     font-size: 13px;
-    color: #64748B;
+    color: #6E5D54;
     margin: 0;
 }
 
@@ -51,24 +51,25 @@
 
 .ss-btn-ghost {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #94A3B8;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     font-size: 13px;
     padding: 8px 16px;
     border-radius: 8px;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
 
 .ss-btn-ghost:hover {
-    border-color: #00D4FF;
-    color: #00D4FF;
+    border-color: #D27E65;
+    color: #D27E65;
+    background-color: #FAF6F0;
 }
 
 .ss-btn-primary {
-    background: #00D4FF;
+    background: #D27E65;
     border: none;
-    color: #0D1117;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 18px;
@@ -81,8 +82,9 @@
 }
 
 .ss-btn-primary:hover {
-    opacity: 0.88;
+    opacity: 0.9;
     transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(210, 126, 101, 0.25);
 }
 
 /* ── Stat cards ── */
@@ -94,20 +96,22 @@
 }
 
 .ss-stat-card {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 14px;
     padding: 20px 22px;
     display: flex;
     align-items: center;
     gap: 18px;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     cursor: default;
+    box-shadow: 0 4px 18px rgba(74, 58, 47, 0.02);
 }
 
 .ss-stat-card:hover {
-    border-color: #334155;
+    border-color: #D27E65;
     transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(74, 58, 47, 0.05);
 }
 
 .ss-stat-ring {
@@ -142,7 +146,7 @@
 
 .ss-stat-title {
     font-size: 12px;
-    color: #64748B;
+    color: #6E5D54;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -151,7 +155,7 @@
 
 .ss-stat-trend {
     font-size: 12px;
-    color: #475569;
+    color: #8C7C74;
     margin-top: 2px;
 }
 
@@ -170,11 +174,12 @@
 
 /* ── Card ── */
 .ss-card {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 14px;
     overflow: hidden;
     margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(74, 58, 47, 0.03);
 }
 
 .ss-card:last-child {
@@ -183,7 +188,7 @@
 
 .ss-card-header {
     padding: 16px 20px;
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -193,30 +198,31 @@
 .ss-card-title {
     font-size: 13px;
     font-weight: 600;
-    color: #CBD5E1;
+    color: #2C1E18;
     margin: 0;
 }
 
 .ss-card-sub {
     font-size: 12px;
-    color: #475569;
+    color: #6E5D54;
     margin: 2px 0 0;
 }
 
 .ss-view-all {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #64748B;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     font-size: 11px;
     padding: 5px 12px;
     border-radius: 6px;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
 
 .ss-view-all:hover {
-    border-color: #00D4FF;
-    color: #00D4FF;
+    border-color: #D27E65;
+    color: #D27E65;
+    background-color: #FAF6F0;
 }
 
 /* ── Table ── */
@@ -226,7 +232,7 @@
 }
 
 .ss-table thead tr {
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
 }
 
 .ss-table th {
@@ -234,7 +240,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #475569;
+    color: #6E5D54;
     padding: 10px 20px;
     text-align: left;
 }
@@ -242,7 +248,7 @@
 .ss-table td {
     padding: 13px 20px;
     font-size: 13px;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #FAF6F0;
 }
 
 .ss-table tbody tr {
@@ -250,7 +256,7 @@
 }
 
 .ss-table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: #FAF6F0;
 }
 
 .ss-table tbody tr:last-child td {
@@ -260,18 +266,19 @@
 .ss-scan-id {
     font-family: 'JetBrains Mono', 'Fira Mono', monospace;
     font-size: 12px;
-    color: #00D4FF;
+    color: #D27E65;
+    font-weight: 600;
 }
 
 .ss-target {
     font-family: 'JetBrains Mono', 'Fira Mono', monospace;
     font-size: 12px;
-    color: #94A3B8;
+    color: #2C1E18;
 }
 
 .ss-type {
     font-size: 12px;
-    color: #64748B;
+    color: #6E5D54;
 }
 
 /* ── Badge ── */
@@ -303,7 +310,7 @@
 .ss-score-bar {
     flex: 1;
     height: 4px;
-    background: #1E293B;
+    background: #FAF6F0;
     border-radius: 99px;
     overflow: hidden;
 }
@@ -323,7 +330,7 @@
 
 .ss-score-na {
     font-size: 12px;
-    color: #334155;
+    color: #8C7C74;
 }
 
 /* ── Right column ── */
@@ -342,9 +349,9 @@
 }
 
 .ss-action-btn {
-    background: #0F172A;
-    border: 1px solid #1E293B;
-    color: #CBD5E1;
+    background: #FAF6F0;
+    border: 1px solid #EAE0D5;
+    color: #2C1E18;
     font-size: 13px;
     padding: 11px 16px;
     border-radius: 9px;
@@ -359,27 +366,27 @@
 
 .ss-action-btn i {
     font-size: 15px;
-    color: #475569;
+    color: #6E5D54;
     transition: color 0.15s;
 }
 
 .ss-action-btn:hover {
-    border-color: #00D4FF;
-    color: #E2E8F0;
-    background: rgba(0, 212, 255, 0.04);
+    border-color: #D27E65;
+    color: #D27E65;
+    background: #FFFFFF;
 }
 
 .ss-action-btn:hover i {
-    color: #00D4FF;
+    color: #D27E65;
 }
 
 .ss-action-primary {
-    border-color: #00D4FF !important;
-    color: #00D4FF !important;
+    border-color: #D27E65 !important;
+    color: #D27E65 !important;
 }
 
 .ss-action-primary i {
-    color: #00D4FF !important;
+    color: #D27E65 !important;
 }
 
 /* ── Activity ── */
@@ -392,7 +399,7 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #FAF6F0;
     transition: background 0.15s;
 }
 
@@ -401,7 +408,7 @@
 }
 
 .ss-activity-item:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: #FAF6F0;
 }
 
 .ss-activity-dot-wrap {
@@ -415,14 +422,14 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #00D4FF;
+    background: #D27E65;
     flex-shrink: 0;
 }
 
 .ss-activity-line {
     width: 1px;
     flex: 1;
-    background: #1E293B;
+    background: #EAE0D5;
     margin-top: 6px;
     min-height: 24px;
 }
@@ -439,18 +446,18 @@
 .ss-activity-action {
     font-size: 13px;
     font-weight: 500;
-    color: #CBD5E1;
+    color: #2C1E18;
     margin-bottom: 2px;
 }
 
 .ss-activity-desc {
     font-size: 12px;
-    color: #475569;
+    color: #6E5D54;
 }
 
 .ss-activity-meta {
     font-size: 11px;
-    color: #334155;
+    color: #8C7C74;
     font-family: monospace;
     margin-top: 3px;
 }
@@ -466,7 +473,7 @@
 .ss-pulse-core {
     width: 8px;
     height: 8px;
-    background: #00D4FF;
+    background: #D27E65;
     border-radius: 50%;
     position: absolute;
     top: 1px;
@@ -480,7 +487,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 1.5px solid #00D4FF;
+    border: 1.5px solid #D27E65;
     animation: ss-pulse 1.8s ease-out infinite;
 }
 
@@ -502,7 +509,7 @@
     gap: 8px;
     flex-wrap: wrap;
     padding: 14px 20px;
-    border-top: 1px solid #1A2332;
+    border-top: 1px solid #EAE0D5;
 }
 
 .ss-threat-pill {
@@ -519,7 +526,7 @@
 .ss-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(44, 30, 24, 0.45);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -540,14 +547,14 @@
 }
 
 .ss-modal {
-    background: #111827;
-    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #EAE0D5;
     border-radius: 16px;
     width: 100%;
     max-width: 700px;
     max-height: 83vh;
     overflow-y: auto;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 24px 64px rgba(74, 58, 47, 0.12);
     animation: ss-slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -568,13 +575,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px 16px;
-    border-bottom: 1px solid #1A2332;
+    border-bottom: 1px solid #EAE0D5;
 }
 
 .ss-modal-title {
     font-size: 16px;
     font-weight: 700;
-    color: #F1F5F9;
+    color: #2C1E18;
     margin: 0;
     display: flex;
     align-items: center;
@@ -582,8 +589,8 @@
 
 .ss-modal-close {
     background: transparent;
-    border: 1px solid #1E293B;
-    color: #64748B;
+    border: 1px solid #EAE0D5;
+    color: #6E5D54;
     width: 32px;
     height: 32px;
     border-radius: 8px;
@@ -592,12 +599,13 @@
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    transition: border-color 0.15s, color 0.15s;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
 
 .ss-modal-close:hover {
-    border-color: #FF4C6A;
-    color: #FF4C6A;
+    border-color: #C84B31;
+    color: #C84B31;
+    background-color: #FAF6F0;
 }
 
 .ss-modal-body {
